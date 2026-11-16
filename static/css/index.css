@@ -56,6 +56,11 @@ body {
   padding: 3rem 1.5rem;
 }
 
+/* Keep a lone word (e.g. "objects.") off the abstract's last line. */
+#abstract p {
+  text-wrap: pretty;
+}
+
 .content h2,
 .title.is-3 {
   font-family: 'Google Sans', 'Noto Sans', sans-serif;
