@@ -6,15 +6,14 @@ document.addEventListener('DOMContentLoaded', function () {
     var slideCount = document.querySelectorAll('.results-carousel .item').length;
     bulmaCarousel.attach('.carousel', {
       slidesToScroll: 1,
-      slidesToShow: 5,
+      // Four across like the failure grid, two on phones (its 768px breakpoint).
+      slidesToShow: 4,
       initialSlide: Math.floor(slideCount / 2),
       loop: true,
       infinite: true,
       autoplay: false,
       breakpoints: [
-        { changePoint: 640,  slidesToShow: 2, slidesToScroll: 1 },
-        { changePoint: 1023, slidesToShow: 3, slidesToScroll: 1 },
-        { changePoint: 1215, slidesToShow: 4, slidesToScroll: 1 }
+        { changePoint: 768, slidesToShow: 2, slidesToScroll: 1 }
       ]
     });
   }
@@ -22,7 +21,8 @@ document.addEventListener('DOMContentLoaded', function () {
   // ---- Load and play only the clips actually on screen ----
   // The carousel clones slides when looping, so watch the elements themselves
   // rather than tracking indices.
-  var videos = Array.prototype.slice.call(document.querySelectorAll('.results-carousel video'), 0);
+  var videos = Array.prototype.slice.call(
+    document.querySelectorAll('.results-carousel video, .failure-grid video'), 0);
 
   function play(video) {
     if (video.preload === 'none') {

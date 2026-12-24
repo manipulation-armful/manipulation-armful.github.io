@@ -89,8 +89,19 @@ body {
   overflow: hidden;
 }
 
+/* Same card size as the failure grid: four across (two on phones), 1rem gaps, 980px wide at most. The slides
+   carry the gaps as 8px side margins, so the strip overhangs the frame by 8px on each side. */
+.carousel-frame {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.carousel-frame .results-carousel {
+  margin: 0 -8px;
+}
+
 .results-carousel .item {
-  margin: 5px;
+  margin: 5px 8px;
   position: relative;
   overflow: hidden;
   border: 1px solid #bbb;
@@ -188,6 +199,57 @@ body {
   padding: 0 2px;
 }
 
+/* ---------- failure cases: four clips side by side ---------- */
+.failure-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.failure-item {
+  margin: 0;
+}
+
+.failure-video {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #bbb;
+  border-radius: 10px;
+  background: #000;
+  font-size: 0;
+}
+
+.failure-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  margin: 0;
+}
+
+.failure-video video:fullscreen {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+.failure-video video:-webkit-full-screen {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+.failure-item figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  color: #4a4a4a;
+  line-height: 1.45;
+}
+
 /* ---------- footer ---------- */
 /* Bulma ships .footer with 3rem 1.5rem 6rem - far too tall for one line. */
 .footer {
@@ -212,4 +274,5 @@ body {
 @media screen and (max-width: 768px) {
   .publication-title { font-size: 1.9rem !important; }
   .figure-caption { text-align: left; }
+  .failure-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
